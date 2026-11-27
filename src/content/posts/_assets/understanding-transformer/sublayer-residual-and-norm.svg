@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="640" height="436" viewBox="0 0 640 436" role="img" aria-labelledby="title desc">
+<title id="title">Transformer 子层中的 Post-LN 与 Pre-LN 残差归一化结构对比</title>
+<desc id="desc">自下而上展示单层子层的数据流。左侧为原论文采用的 Post-LN：输入 x 分出残差支路，与注意力或 FFN 子层输出相加后再经过 LayerNorm。右侧为现代大模型常用的 Pre-LN：先对分支做归一化再进入子层，残差主干保持畅通直连。</desc>
+<defs>
+<marker id="arrow-teal" viewBox="0 0 11 10" refX="9.5" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 11 5 L 0 10 z" fill="#155e52"/></marker>
+<marker id="arrow-blue" viewBox="0 0 11 10" refX="9.5" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 11 5 L 0 10 z" fill="#394d7d"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="434" rx="12" fill="#fbfcfa" stroke="#c5cfca" stroke-width="1.4"/>
+<line x1="320" y1="22" x2="320" y2="392" stroke="#d3dcd8" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+<text x="164" y="38" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="650" fill="#155e52" text-anchor="middle">原论文结构（Post-LN）</text>
+<text x="164" y="62" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="14" font-weight="400" fill="#465664" text-anchor="middle">LayerNorm(x + Sublayer(x))</text>
+
+<text x="182" y="90" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#465664" text-anchor="middle">送往下一子层</text>
+<path d="M 182 122 V 99" fill="none" stroke="#155e52" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<rect x="104" y="122" width="156" height="44" rx="8" fill="#ffffff" stroke="#77ae9e" stroke-width="1.5"/>
+<text x="182" y="150" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="17" font-weight="600" fill="#155e52" text-anchor="middle">LayerNorm</text>
+
+<path d="M 182 193 V 168" fill="none" stroke="#155e52" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<circle cx="182" cy="208" r="15" fill="#ffffff" stroke="#155e52" stroke-width="1.8"/>
+<text x="182" y="215" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="600" fill="#155e52" text-anchor="middle">+</text>
+
+<path d="M 182 249 V 225" fill="none" stroke="#155e52" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<rect x="104" y="249" width="156" height="46" rx="8" fill="#e2f1eb" stroke="#77ae9e" stroke-width="1.5"/>
+<text x="182" y="278" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#155e52" text-anchor="middle">注意力 / FFN</text>
+
+<path d="M 182 343 V 297" fill="none" stroke="#155e52" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<path d="M 182 320 H 54 V 208 H 165" fill="none" stroke="#155e52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+<text x="64" y="311" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#155e52" text-anchor="start">残差支路</text>
+
+<rect x="112" y="343" width="140" height="38" rx="8" fill="#eef0f2" stroke="#c3cbd0" stroke-width="1.4"/>
+<text x="182" y="368" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="500" fill="#202e38" text-anchor="middle">子层输入 x</text>
+
+<text x="480" y="38" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="650" fill="#394d7d" text-anchor="middle">主流演进（Pre-LN）</text>
+<text x="480" y="62" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="14" font-weight="400" fill="#465664" text-anchor="middle">x + Sublayer(Norm(x))</text>
+
+<text x="502" y="90" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#465664" text-anchor="middle">送往下一子层</text>
+<path d="M 502 129 V 99" fill="none" stroke="#394d7d" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<circle cx="502" cy="144" r="15" fill="#ffffff" stroke="#394d7d" stroke-width="1.8"/>
+<text x="502" y="151" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="600" fill="#394d7d" text-anchor="middle">+</text>
+
+<path d="M 502 185 V 161" fill="none" stroke="#394d7d" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<rect x="420" y="185" width="164" height="46" rx="8" fill="#eaf0fa" stroke="#90a3c7" stroke-width="1.5"/>
+<text x="502" y="214" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#394d7d" text-anchor="middle">注意力 / FFN</text>
+
+<path d="M 502 255 V 233" fill="none" stroke="#394d7d" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<rect x="408" y="255" width="188" height="44" rx="8" fill="#ffffff" stroke="#90a3c7" stroke-width="1.5"/>
+<text x="502" y="283" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="14.5" font-weight="600" fill="#394d7d" text-anchor="middle">LayerNorm / RMSNorm</text>
+
+<path d="M 502 343 V 301" fill="none" stroke="#394d7d" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M 502 321 H 374 V 144 H 485" fill="none" stroke="#394d7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<text x="384" y="312" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#394d7d" text-anchor="start">恒等主干</text>
+
+<rect x="432" y="343" width="140" height="38" rx="8" fill="#eef0f2" stroke="#c3cbd0" stroke-width="1.4"/>
+<text x="502" y="368" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="500" fill="#202e38" text-anchor="middle">子层输入 x</text>
+
+<text x="320" y="416" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#465664" text-anchor="middle">Post-LN 在相加后做归一化；Pre-LN 将归一化移入分支，保持恒等主干畅通。</text>
+</svg>

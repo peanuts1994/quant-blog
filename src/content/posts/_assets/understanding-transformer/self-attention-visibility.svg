@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="640" height="344" viewBox="0 0 640 344" role="img" aria-labelledby="title desc">
+<title id="title">双向与因果自注意力的可见位置</title>
+<desc id="desc">三个位置的矩阵中，BERT 的每个位置可以看所有有效位置。GPT 的第一个位置只看自己，第二个看前两个，第三个看三个。圆点代表允许读取，叉号代表被屏蔽。</desc>
+<rect x="1" y="1" width="638" height="342" rx="12" fill="#fbfcfa" stroke="#c5cfca" stroke-width="1.4"/>
+<text x="165" y="41" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" font-weight="650" fill="#155e52" text-anchor="middle">BERT 的双向自注意力</text>
+<text x="474" y="41" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" font-weight="650" fill="#394d7d" text-anchor="middle">GPT 的因果自注意力</text>
+<text x="130.5" y="82" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="20" font-weight="400" fill="#465664" text-anchor="middle">1</text>
+<text x="182.5" y="82" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="20" font-weight="400" fill="#465664" text-anchor="middle">2</text>
+<text x="234.5" y="82" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="20" font-weight="400" fill="#465664" text-anchor="middle">3</text>
+<text x="92" y="127" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="end">位置 1</text>
+<rect x="107" y="96" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="130.5" cy="119.5" r="5.5" fill="#155e52"/>
+<rect x="159" y="96" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="182.5" cy="119.5" r="5.5" fill="#155e52"/>
+<rect x="211" y="96" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="234.5" cy="119.5" r="5.5" fill="#155e52"/>
+<text x="92" y="179" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="end">位置 2</text>
+<rect x="107" y="148" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="130.5" cy="171.5" r="5.5" fill="#155e52"/>
+<rect x="159" y="148" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="182.5" cy="171.5" r="5.5" fill="#155e52"/>
+<rect x="211" y="148" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="234.5" cy="171.5" r="5.5" fill="#155e52"/>
+<text x="92" y="231" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="end">位置 3</text>
+<rect x="107" y="200" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="130.5" cy="223.5" r="5.5" fill="#155e52"/>
+<rect x="159" y="200" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="182.5" cy="223.5" r="5.5" fill="#155e52"/>
+<rect x="211" y="200" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="234.5" cy="223.5" r="5.5" fill="#155e52"/>
+<text x="441.5" y="82" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="20" font-weight="400" fill="#465664" text-anchor="middle">1</text>
+<text x="493.5" y="82" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="20" font-weight="400" fill="#465664" text-anchor="middle">2</text>
+<text x="545.5" y="82" font-family="'DejaVu Sans Mono','Noto Sans CJK SC','Microsoft YaHei',monospace" font-size="20" font-weight="400" fill="#465664" text-anchor="middle">3</text>
+<text x="403" y="127" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="end">位置 1</text>
+<rect x="418" y="96" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="441.5" cy="119.5" r="5.5" fill="#155e52"/>
+<rect x="470" y="96" width="47" height="47" rx="4" fill="#eef0f2" stroke="#c3cbd0" stroke-width="1.4"/>
+<path d="M 488 114 l 11 11 M 499 114 l -11 11" fill="none" stroke="#697785" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="522" y="96" width="47" height="47" rx="4" fill="#eef0f2" stroke="#c3cbd0" stroke-width="1.4"/>
+<path d="M 540 114 l 11 11 M 551 114 l -11 11" fill="none" stroke="#697785" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="403" y="179" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="end">位置 2</text>
+<rect x="418" y="148" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="441.5" cy="171.5" r="5.5" fill="#155e52"/>
+<rect x="470" y="148" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="493.5" cy="171.5" r="5.5" fill="#155e52"/>
+<rect x="522" y="148" width="47" height="47" rx="4" fill="#eef0f2" stroke="#c3cbd0" stroke-width="1.4"/>
+<path d="M 540 166 l 11 11 M 551 166 l -11 11" fill="none" stroke="#697785" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="403" y="231" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="end">位置 3</text>
+<rect x="418" y="200" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="441.5" cy="223.5" r="5.5" fill="#155e52"/>
+<rect x="470" y="200" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="493.5" cy="223.5" r="5.5" fill="#155e52"/>
+<rect x="522" y="200" width="47" height="47" rx="4" fill="#dcece6" stroke="#a4bfb3" stroke-width="1.4"/>
+<circle cx="545.5" cy="223.5" r="5.5" fill="#155e52"/>
+<circle cx="170" cy="276" r="5.5" fill="#155e52"/>
+<text x="188" y="283" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#202e38" text-anchor="start">允许读取</text>
+<path d="M 341 270 l 12 12 M 353 270 l -12 12" fill="none" stroke="#697785" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="368" y="283" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#202e38" text-anchor="start">被掩码遮住</text>
+<text x="320" y="324" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="400" fill="#465664" text-anchor="middle">每行是当前查询的位置，每列是它要读取的位置。</text>
+</svg>

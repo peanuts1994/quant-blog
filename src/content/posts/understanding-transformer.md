@@ -1,16 +1,13 @@
 ---
 title: 从机器翻译到 Transformer，再到 GPT、BERT 和 T5
-author: Peanuts
-pubDatetime: 2026-11-12T10:00:00+08:00
-modDatetime: 2026-11-27T16:12:00+08:00
-slug: understanding-transformer
-featured: false
-draft: false
+published: 2026-11-12T10:00:00+08:00
+updated: 2026-11-27T16:12:00+08:00
+description: 从机器翻译与 Encoder-Decoder 架构出发，梳理 RNN、注意力机制到 Transformer 完整架构（位置编码、多头注意力、矩阵维度流向、残差归一化与前馈网络）的演进，并对比 GPT、BERT、T5 与现代主流大模型的路线变迁。
 tags:
   - AI
   - Transformer
   - 大模型基础
-description: 从机器翻译与 Encoder–Decoder 架构出发，梳理 RNN、注意力机制到 Transformer 完整架构（位置编码、多头注意力、矩阵维度流向、残差归一化与前馈网络）的演进，并对比 GPT、BERT、T5 与现代主流大模型的路线变迁。
+draft: false
 ---
 
 提起大语言模型（LLM），绕不开的核心架构便是 Transformer。在学习一项基础技术时，沿着历史脉络看清它“因何而生、如何演进”，往往比直接背诵公式更能触及本质。本文将从早期的机器翻译出发，系统梳理 Transformer 的前世今生。这也是本站的第一篇技术长文，如有疏漏之处，欢迎在评论区交流指正。
