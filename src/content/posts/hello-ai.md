@@ -6,6 +6,7 @@ description: 围绕 AI 编程、Agent 工程化与端侧部署，记录真实项
 tags:
   - AI
   - 随笔
+category: 随笔
 draft: false
 ---
 
