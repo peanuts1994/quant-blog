@@ -133,9 +133,9 @@ Bahdanau 等人提出的 RNNsearch 正是基于这一思想。它利用双向 RN
 
 下面结合 Transformer 的总体架构（图 3），先梳理整套模型的**宏观数据流向**，再逐一剖析其中的核心模块：
 
-![图 3：Transformer 总体架构](./_assets/understanding-transformer/transformer-architecture.svg)
+![图 3：Transformer 总体架构](./_assets/understanding-transformer/vaswani-2017-figure-1.png)
 
-*图 3：Transformer 编解码器总体架构（依据 Vaswani et al., 2017 算法流程自绘）。左侧框为 Encoder，右侧框为 Decoder，框外的 $N\times$ 表示该层结构重复堆叠 $N$ 次（原论文默认取 $N=6$）。留意每个注意力框底部的三条输入箭头：自注意力由同一股输入一分为三，而右侧中部的交叉注意力则从左侧 Encoder 引入两条箭头，从下方子层引入一条箭头。*
+*图 3：Transformer 总体架构（引自 Vaswani et al., "Attention Is All You Need", NeurIPS 2017, Fig. 1；[NeurIPS 论文页](https://papers.nips.cc/paper/7181-attention-is-all-you-need) · [arXiv 原文](https://arxiv.org/abs/1706.03762)，版权归原作者所有，仅作非商业学习解说引用）。左侧圆角框为 Encoder，右侧圆角框为 Decoder，框外的 $N\times$ 表示该层结构重复堆叠 $N$ 次（原论文默认取 $N=6$）。留意每个橙色注意力框底部的三条输入箭头：自注意力由同一股输入一分为三，而右侧中部的交叉注意力则从左侧 Encoder 引入两条箭头，从下方子层引入一条箭头。*
 
 顺着箭头自下而上观察（仍以“请 / 坐”译为 `Please sit` 为例），左右两侧的协作关系非常清晰：
 
@@ -178,9 +178,9 @@ $$
 
 回顾前文的注意力计算过程，一次上下文检索实际上包含三种不同职责：当前位置负责**发起查询需求**，而被检索位置的向量既要作为**供匹配打分的索引键**，又要作为**最终被加权提取的内容值**。Transformer 将这三种角色明确解耦，借用信息检索领域的术语命名为 **Query（查询，$Q$）、Key（键，$K$）与 Value（值，$V$）**，其内部计算结构如图 4 所示。
 
-![图 4：缩放点积注意力与多头注意力结构](./_assets/understanding-transformer/scaled-dot-product-and-mha.svg)
+![图 4：缩放点积注意力与多头注意力结构](./_assets/understanding-transformer/vaswani-2017-figure-2.png)
 
-*图 4：缩放点积注意力（左）与多头注意力（右）结构（依据 Vaswani et al., 2017 算法流程自绘）。左图展示单个注意力头的计算流程，右图展示多个注意力头并行计算后再拼接融合的过程。*
+*图 4：缩放点积注意力（左）与多头注意力（右）结构（引自 Vaswani et al., "Attention Is All You Need", NeurIPS 2017, Fig. 2；[arXiv 原文](https://arxiv.org/abs/1706.03762)，版权归原作者所有，仅作非商业学习解说引用）。左图展示单个注意力头的计算流程，右图展示多个注意力头并行计算后再拼接融合的过程。*
 
 先看**图 4 左半边**（单个头的缩放点积注意力），整套流程浓缩为原论文最核心的一行公式：
 
