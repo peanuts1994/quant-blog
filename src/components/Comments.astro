@@ -1,10 +1,9 @@
 ---
 // Dual-mode comments component for Fuwari (Waline primary + Giscus fallback)
-// Fill in waline.serverURL (e.g. "https://comment.peanutsblog.cn") after deploying the Cloudflare Worker + D1 backend.
 const COMMENT_CONFIG = {
 	provider: "waline" as "waline" | "giscus",
 	waline: {
-		serverURL: "", // e.g. "https://comment.peanutsblog.cn"
+		serverURL: "https://comment.peanutsblog.cn",
 		pageview: true,
 	},
 	giscus: {
@@ -23,38 +22,41 @@ const isReady =
 {isReady && (
 	<div class="card-base z-10 px-6 md:px-9 py-6 mb-4 w-full rounded-[var(--radius-large)] onload-animation">
 		<div class="text-lg font-bold text-black/90 dark:text-white/90 mb-4">评论与交流</div>
-		<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
 		<div id="fuwari-comments-root" data-config={JSON.stringify(COMMENT_CONFIG)}></div>
 	</div>
 )}
 
 <style is:global>
 	#fuwari-comments-root {
+		--waline-font-size: 0.95rem;
 		--waline-theme-color: var(--primary);
 		--waline-active-color: var(--primary);
 		--waline-bgcolor: transparent;
 		--waline-bgcolor-light: rgba(128, 128, 128, 0.08);
 		--waline-border-color: var(--line-divider);
 	}
+	#fuwari-comments-root .wl-panel {
+		margin: 0;
+		border-radius: 0.75rem;
+	}
 </style>
 
-<script is:inline>
-(() => {
-	let walineInstance = null;
-	let themeObserver = null;
+<script>
+	import { init as initWaline } from "@waline/client";
+	import "@waline/client/style";
+	import katex from "katex";
+
+	let walineInstance: ReturnType<typeof initWaline> | null = null;
+	let themeObserver: MutationObserver | null = null;
 
 	function cleanup() {
-		if (walineInstance && typeof walineInstance.destroy === "function") {
-			walineInstance.destroy();
-		}
+		walineInstance?.destroy?.();
 		walineInstance = null;
-		if (themeObserver) {
-			themeObserver.disconnect();
-			themeObserver = null;
-		}
+		themeObserver?.disconnect();
+		themeObserver = null;
 	}
 
-	async function mountComments() {
+	function mountComments() {
 		cleanup();
 		const root = document.getElementById("fuwari-comments-root");
 		if (!root) return;
@@ -62,8 +64,7 @@ const isReady =
 		const cfg = JSON.parse(root.dataset.config || "{}");
 
 		if (cfg.provider === "waline" && cfg.waline?.serverURL) {
-			const { init } = await import("https://unpkg.com/@waline/client@v3/dist/waline.js");
-			walineInstance = init({
+			walineInstance = initWaline({
 				el: root,
 				serverURL: cfg.waline.serverURL,
 				path: window.location.pathname,
@@ -71,8 +72,14 @@ const isReady =
 				pageview: Boolean(cfg.waline.pageview),
 				emoji: false,
 				requiredMeta: ["nick"],
+				login: "enable",
+				texRenderer: (blockMode, tex) =>
+					katex.renderToString(tex, {
+						displayMode: blockMode,
+						throwOnError: false,
+					}),
 				locale: {
-					placeholder: "欢迎交流想法或指出疏漏（填昵称即可免登录发表）…",
+					placeholder: "欢迎交流想法或指出疏漏（支持 Markdown 与 $...$ 公式，填昵称即可免登录发表）…",
 				},
 			});
 			return;
@@ -99,7 +106,7 @@ const isReady =
 			root.appendChild(s);
 
 			themeObserver = new MutationObserver(() => {
-				const frame = root.querySelector("iframe.giscus-frame");
+				const frame = root.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
 				frame?.contentWindow?.postMessage(
 					{ giscus: { setConfig: { theme: getTheme() } } },
 					"https://giscus.app"
@@ -111,10 +118,9 @@ const isReady =
 
 	mountComments();
 	const bindSwup = () => {
-		window.swup?.hooks?.on("page:view", mountComments);
-		window.swup?.hooks?.on("visit:start", cleanup);
+		(window as any).swup?.hooks?.on("page:view", mountComments);
+		(window as any).swup?.hooks?.on("visit:start", cleanup);
 	};
-	if (window.swup?.hooks) bindSwup();
+	if ((window as any).swup?.hooks) bindSwup();
 	else document.addEventListener("swup:enable", bindSwup);
-})();
 </script>
