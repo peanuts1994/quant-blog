@@ -1,7 +1,7 @@
 ---
-title: 从机器翻译到 Transformer，再到 GPT、BERT 和 T5
+title: 读懂 Transformer：大模型底座是如何一步步演进出来的
 published: 2026-11-12T10:00:00+08:00
-updated: 2026-11-28T15:48:00+08:00
+updated: 2026-11-28T16:15:00+08:00
 description: 从机器翻译与 Encoder-Decoder 架构出发，梳理 RNN、注意力机制到 Transformer 完整架构（位置编码、多头注意力、矩阵维度流向、残差归一化与前馈网络）的演进，并对比 GPT、BERT、T5 与现代主流大模型的路线变迁。
 tags:
   - AI
