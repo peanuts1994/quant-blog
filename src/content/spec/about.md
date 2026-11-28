@@ -1,9 +1,15 @@
-# About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
+# 关于本站
 
-::github{repo="saicaca/fuwari"}
+你好，我是 **Peanuts**，这里是 **Peanuts 的 AI 小站**。
 
-> ### Sources of images used in this site
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)
+本站专注于记录大语言模型与人工智能工程实践中的思考、推演与复盘，主要围绕以下几个方向持续更新：
+
+1. **大模型基础与训练**：从经典论文脉络出发，梳理架构演进、预训练、微调与对齐的核心原理与实验过程。
+2. **AI 编程与 Agent 工程化**：探索如何用大模型提升研发效率，构建可靠的工具调用、上下文管理与自动化执行流。
+3. **推理加速与部署**：记录云端与端侧模型的部署实践、显存测算与延迟优化经验。
+
+### 内容与版权说明
+
+- 本站文章正文与架构示意图均为原创整理与自绘（引用的学术研究均在文内及参考文献中注明出处与原始链接）。
+- 除另有说明外，本站原创内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)（署名—非商业性使用—相同方式共享）许可协议发布。
+- 欢迎在各篇文章底部的评论区直接免登录留言讨论，也欢迎指出文中的疏漏之处。

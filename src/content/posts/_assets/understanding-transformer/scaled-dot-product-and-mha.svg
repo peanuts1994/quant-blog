@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="640" height="396" viewBox="0 0 640 396" role="img" aria-labelledby="title desc">
+<title id="title">缩放点积注意力与多头注意力结构示意</title>
+<desc id="desc">自绘注意力内部结构对比图。左侧展示单头缩放点积注意力的自下而上计算步骤：Q与K做MatMul点积、Scale除以根号dk、可选Mask掩码、SoftMax归一化，再与V做MatMul加权求和。右侧展示h个头分别经Linear线性投影、并行执行缩放点积注意力、Concat拼接后经Linear融合输出。</desc>
+<defs>
+<marker id="arr-teal" viewBox="0 0 11 10" refX="9.5" refY="5" markerWidth="9.5" markerHeight="8.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 11 5 L 0 10 z" fill="#155e52"/></marker>
+<marker id="arr-blue" viewBox="0 0 11 10" refX="9.5" refY="5" markerWidth="9.5" markerHeight="8.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 11 5 L 0 10 z" fill="#394d7d"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="394" rx="12" fill="#fbfcfa" stroke="#c5cfca" stroke-width="1.4"/>
+<line x1="310" y1="22" x2="310" y2="356" stroke="#d3dcd8" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+<!-- Left: Scaled Dot-Product Attention -->
+<text x="158" y="35" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="17.5" font-weight="650" fill="#155e52" text-anchor="middle">单头：缩放点积注意力</text>
+<text x="158" y="55" font-family="'DejaVu Sans Mono',monospace" font-size="12" fill="#465664" text-anchor="middle">Scaled Dot-Product Attention</text>
+
+<path d="M 164 88 V 66" fill="none" stroke="#155e52" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<rect x="92" y="88" width="166" height="32" rx="7" fill="#dcece6" stroke="#77ae9e" stroke-width="1.5"/>
+<text x="175" y="109" font-family="'Noto Sans CJK SC','DejaVu Sans Mono',sans-serif" font-size="13" font-weight="600" fill="#155e52" text-anchor="middle">加权求和 MatMul</text>
+
+<path d="M 126 138 V 122" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<rect x="64" y="138" width="124" height="30" rx="7" fill="#e2f1eb" stroke="#77ae9e" stroke-width="1.4"/>
+<text x="126" y="158" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#155e52" text-anchor="middle">SoftMax</text>
+
+<path d="M 126 186 V 170" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<rect x="64" y="186" width="124" height="30" rx="7" fill="#fbe9ed" stroke="#cfa0aa" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="126" y="206" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="600" fill="#7a2e3d" text-anchor="middle">Mask (opt.)</text>
+
+<path d="M 126 234 V 218" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<rect x="64" y="234" width="124" height="30" rx="7" fill="#f6f8df" stroke="#b5bf63" stroke-width="1.4"/>
+<text x="126" y="254" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="600" fill="#4f5915" text-anchor="middle">Scale (÷√dₖ)</text>
+
+<path d="M 126 282 V 266" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<rect x="64" y="282" width="124" height="32" rx="7" fill="#e2f1eb" stroke="#77ae9e" stroke-width="1.5"/>
+<text x="126" y="303" font-family="'Noto Sans CJK SC','DejaVu Sans Mono',sans-serif" font-size="13" font-weight="600" fill="#155e52" text-anchor="middle">点积 MatMul</text>
+
+<!-- Q, K, V inputs on left -->
+<path d="M 94 334 V 316" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="94" y="352" font-family="'DejaVu Sans Mono',monospace" font-size="15" font-weight="650" fill="#202e38" text-anchor="middle">Q</text>
+
+<path d="M 158 334 V 316" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="158" y="352" font-family="'DejaVu Sans Mono',monospace" font-size="15" font-weight="650" fill="#202e38" text-anchor="middle">K</text>
+
+<path d="M 232 334 V 122" fill="none" stroke="#155e52" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="232" y="352" font-family="'DejaVu Sans Mono',monospace" font-size="15" font-weight="650" fill="#202e38" text-anchor="middle">V</text>
+
+<!-- Right: Multi-Head Attention -->
+<text x="474" y="35" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="17.5" font-weight="650" fill="#394d7d" text-anchor="middle">多头并行：多头注意力</text>
+<text x="474" y="55" font-family="'DejaVu Sans Mono',monospace" font-size="12" fill="#465664" text-anchor="middle">Multi-Head Attention</text>
+
+<path d="M 474 88 V 66" fill="none" stroke="#394d7d" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="398" y="88" width="152" height="32" rx="7" fill="#eaeef7" stroke="#90a3c7" stroke-width="1.5"/>
+<text x="474" y="109" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#394d7d" text-anchor="middle">Linear 线性融合 (Wᴼ)</text>
+
+<path d="M 474 142 V 122" fill="none" stroke="#394d7d" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="398" y="142" width="152" height="32" rx="7" fill="#f6f8df" stroke="#b5bf63" stroke-width="1.4"/>
+<text x="474" y="163" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#4f5915" text-anchor="middle">Concat 横向拼接</text>
+
+<!-- Stacked h heads -->
+<path d="M 474 202 V 176" fill="none" stroke="#394d7d" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="368" y="194" width="224" height="46" rx="8" fill="#eef1f8" stroke="#bcc7de" stroke-width="1.2"/>
+<rect x="362" y="199" width="224" height="46" rx="8" fill="#e8eef9" stroke="#a6b5d4" stroke-width="1.3"/>
+<rect x="356" y="204" width="224" height="46" rx="8" fill="#dce4f5" stroke="#7c92bf" stroke-width="1.5"/>
+<text x="468" y="225" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.5" font-weight="600" fill="#394d7d" text-anchor="middle">缩放点积注意力</text>
+<text x="468" y="242" font-family="'DejaVu Sans Mono','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#465664" text-anchor="middle">h 个头独立并行计算</text>
+<text x="606" y="226" font-family="'DejaVu Sans Mono',monospace" font-size="14" font-weight="650" fill="#394d7d" text-anchor="middle">×h</text>
+
+<!-- Stacked Linear projections for V, K, Q -->
+<rect x="358" y="276" width="66" height="28" rx="6" fill="#eef1f8" stroke="#bcc7de" stroke-width="1.2"/>
+<rect x="352" y="282" width="66" height="28" rx="6" fill="#ffffff" stroke="#90a3c7" stroke-width="1.4"/>
+<text x="385" y="300" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="600" fill="#394d7d" text-anchor="middle">Linear</text>
+<path d="M 385 282 V 252" fill="none" stroke="#394d7d" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<path d="M 385 334 V 312" fill="none" stroke="#394d7d" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="385" y="352" font-family="'DejaVu Sans Mono',monospace" font-size="15" font-weight="650" fill="#202e38" text-anchor="middle">V</text>
+
+<rect x="444" y="276" width="66" height="28" rx="6" fill="#eef1f8" stroke="#bcc7de" stroke-width="1.2"/>
+<rect x="438" y="282" width="66" height="28" rx="6" fill="#ffffff" stroke="#90a3c7" stroke-width="1.4"/>
+<text x="471" y="300" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="600" fill="#394d7d" text-anchor="middle">Linear</text>
+<path d="M 471 282 V 252" fill="none" stroke="#394d7d" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<path d="M 471 334 V 312" fill="none" stroke="#394d7d" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="471" y="352" font-family="'DejaVu Sans Mono',monospace" font-size="15" font-weight="650" fill="#202e38" text-anchor="middle">K</text>
+
+<rect x="530" y="276" width="66" height="28" rx="6" fill="#eef1f8" stroke="#bcc7de" stroke-width="1.2"/>
+<rect x="524" y="282" width="66" height="28" rx="6" fill="#ffffff" stroke="#90a3c7" stroke-width="1.4"/>
+<text x="557" y="300" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="600" fill="#394d7d" text-anchor="middle">Linear</text>
+<path d="M 557 282 V 252" fill="none" stroke="#394d7d" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<path d="M 557 334 V 312" fill="none" stroke="#394d7d" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="557" y="352" font-family="'DejaVu Sans Mono',monospace" font-size="15" font-weight="650" fill="#202e38" text-anchor="middle">Q</text>
+
+<text x="320" y="378" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13" fill="#465664" text-anchor="middle">依据 Vaswani et al. (2017) 算法流程绘制：单头点积缩放归一化（左）与多头子空间并行融合（右）。</text>
+</svg>
